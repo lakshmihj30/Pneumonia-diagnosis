@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pneumonia Analysis — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="font-sans bg-white text-gray-800">
+  <!-- NAVBAR -->
+  <nav id="mainNav" class="fixed w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-400 flex items-center justify-center text-white font-bold">AI</div>
+        <span class="text-xl font-semibold text-indigo-600">Pneumonia Diagnosis</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/model_performance" class="nav-link">Model Performance</a>
+        <a href="/check_image" class="nav-link">Upload Chest X-Ray</a>
+      </div>
+
+      <div class="md:hidden">
+        <button id="menuBtn" class="p-2 rounded-md hover:bg-gray-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="md:hidden fixed top-16 left-0 right-0 bg-white shadow-md z-40 hidden">
+    <div class="flex flex-col px-6 py-4">
+      <a href="/" class="py-2 nav-link">Home</a>
+      <a href="/model_performance" class="py-2 nav-link">Model Performance</a>
+      <a href="/check_image" class="py-2 nav-link">Upload Chest X-Ray</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="relative h-screen flex items-center justify-center"
+    style="background: linear-gradient(180deg,#eef2ff 0%, #ffffff 60%);">
+    <div class="absolute inset-0 pointer-events-none"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-indigo-700 leading-tight mb-4 animate-fadeIn">ML-Powered Pneumonia Diagnosis</h1>
+      <p class="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto mb-8">Fast, accurate chest X-Ray classification to
+        assist medical professionals.</p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/check_image"
+          class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium shadow hover:scale-[1.02] transform transition">Check X-Ray Image</a>
+        <a href="/model_performance"
+          class="px-6 py-3 rounded-xl bg-white border border-indigo-200 text-indigo-700 font-medium shadow-sm hover:scale-[1.02] transform transition">View
+          Performance</a>
+      </div>
+
+      <!-- Key stats -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl p-6 shadow-sm transform transition hover:shadow-lg">
+          <div class="text-3xl font-bold text-indigo-600 counter" data-target="90.06">0</div>
+          <div class="text-sm text-gray-500 mt-1">Best Accuracy (%)</div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm transform transition hover:shadow-lg">
+          <div class="text-3xl font-bold text-indigo-600 counter" data-target="6000">0</div>
+          <div class="text-sm text-gray-500 mt-1">X-Ray Images evaluated</div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm transform transition hover:shadow-lg">
+          <div class="text-3xl font-bold text-indigo-600 counter" data-target="0.98">0</div>
+          <div class="text-sm text-gray-500 mt-1">AUC (demo)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">How it works</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-xl bg-white shadow hover:shadow-lg transition">
+          <h3 class="font-semibold text-indigo-600 mb-2">1. Upload</h3>
+          <p class="text-gray-600">Securely upload a chest X-Ray image from a local file.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-white shadow hover:shadow-lg transition">
+          <h3 class="font-semibold text-indigo-600 mb-2">2. AI Analysis</h3>
+          <p class="text-gray-600">Model analyzes image using CNN/VGG16/ResNet50 backbones.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-white shadow hover:shadow-lg transition">
+          <h3 class="font-semibold text-indigo-600 mb-2">3. Results</h3>
+          <p class="text-gray-600">Receive clear prediction, class probabilities, and model confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Navbar highlight
+    function setActiveNav() {
+      const links = document.querySelectorAll('.nav-link');
+      const path = window.location.pathname || '/';
+      links.forEach(a => {
+        // simple highlight by href match (works if your routes are '/', '/check_image', '/model_performance')
+        if (a.getAttribute('href') === path) {
+          a.classList.add('text-indigo-600', 'font-semibold', 'border-b', 'border-indigo-200');
+        } else {
+          a.classList.remove('text-indigo-600', 'font-semibold', 'border-b', 'border-indigo-200');
+        }
+      });
+    }
+    setActiveNav();
+
+    // Animated counters
+    document.querySelectorAll('.counter').forEach(el => {
+      const targetRaw = el.dataset.target;
+      let target = parseFloat(targetRaw);
+      if (isNaN(target)) target = 0;
+      const isFloat = targetRaw.includes('.');
+      const duration = 1200;
+      const start = 0;
+      const stepTime = Math.max(20, Math.floor(duration / (target || 1)));
+      let current = start;
+      const increment = target / (duration / stepTime);
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          el.textContent = isFloat ? target.toFixed(2) : Math.round(target);
+          clearInterval(timer);
+        } else {
+          el.textContent = isFloat ? current.toFixed(2) : Math.round(current);
+        }
+      }, stepTime);
+    });
+
+    // simple fade-in on scroll (subtle)
+    const faders = document.querySelectorAll('.animate-fadeIn');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+    faders.forEach(f => {
+      f.style.opacity = 0;
+      f.style.transform = 'translateY(12px)';
+      observer.observe(f);
+    });
+  </script>
+
+  <style>
+    .nav-link {
+      color: #374151;
+      transition: color .18s, transform .18s;
+    }
+
+    .nav-link:hover {
+      color: #4f46e5;
+      transform: translateY(-1px);
+    }
+
+    /* fade-in key */
+    @keyframes subtleFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</body>
+
+</html>

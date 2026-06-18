@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+dataset/
+
+*.h5
+
+venv/
+.env
+
+.DS_Store
